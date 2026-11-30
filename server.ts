@@ -98,7 +98,7 @@ function buildSystemInstruction(
   return `${base}\n\nResponse Style:\n- ${depth}${langLine}`;
 }
 
-const DEFAULT_SITE_URL = 'https://ais-pre-hpcioxlwnalbkoftskch5h-880748617521.asia-east1.run.app';
+const DEFAULT_SITE_URL = 'https://careerguidance-five.vercel.app';
 
 function resolveSiteBaseUrl(req: express.Request): string {
   const envUrl = process.env.APP_URL;

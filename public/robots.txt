@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://ais-pre-hpcioxlwnalbkoftskch5h-880748617521.asia-east1.run.app/sitemap.xml
+Sitemap: https://careerguidance-five.vercel.app/sitemap.xml
