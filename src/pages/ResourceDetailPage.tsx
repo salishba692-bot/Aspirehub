@@ -22,7 +22,68 @@ import { Breadcrumb, BreadcrumbItem } from '../components/Breadcrumb';
 import { PageHeader } from '../components/PageHeader';
 import { RelatedCrossLinks } from '../components/RelatedCrossLinks';
 import { ResourceCard } from '../components/ResourceCard';
+import { InternalLinkRef, ResourceCategory } from '../types';
 import { formatReadableDate, slugify } from '../utils/formatters';
+
+function getResourceCrossLinks(category: ResourceCategory, slug: string): InternalLinkRef[] {
+  const currentPath = `/resources/${slug}`;
+  const defaults: InternalLinkRef[] = [
+    {
+      title: 'Explore Global & Funded Scholarships',
+      description: 'Browse verified undergraduate, Master’s, and PhD opportunities worldwide.',
+      to: '/scholarships',
+      badge: 'Scholarship',
+    },
+    {
+      title: 'Interactive Student & Career Toolkit',
+      description: 'Run the Scholarship Eligibility Checker, ATS CV Generator, and Career Quiz.',
+      to: '/toolkit',
+      badge: 'Toolkit',
+    },
+    {
+      title: 'Freelancing & Remote Career Playbooks',
+      description: 'Learn how to build a starter portfolio, pitch clients, and land remote internships.',
+      to: '/freelancing/remote-jobs-and-global-internships-guide',
+      badge: 'Freelancing',
+    },
+    {
+      title: 'AI Tools Directory for Studying & Coding',
+      description: 'Compare free-tier research, writing, and coding assistants with honest limits.',
+      to: '/ai-tools',
+      badge: 'AI Tool',
+    },
+  ];
+
+  const extras: InternalLinkRef[] = [];
+  if (
+    category === 'CV Templates' ||
+    category === 'Resume Writing Guides' ||
+    category === 'Cover Letter Guides'
+  ) {
+    extras.push({
+      title: 'ATS CV & Bullet-Point Generator',
+      description: 'Turn course projects into measurable, action-verb resume bullet points.',
+      to: '/toolkit?tab=cv-tips',
+      badge: 'Toolkit',
+    });
+  } else if (category === 'Free Online Courses' || category === 'Learning Roadmaps') {
+    extras.push({
+      title: 'Practical Skill Assessment Quiz',
+      description: 'Benchmark your technical and AI readiness across 5 diagnostic questions.',
+      to: '/toolkit?tab=skill-quiz',
+      badge: 'Toolkit',
+    });
+  } else if (category === 'International Student Guides' || category === 'Certifications & Aid') {
+    extras.push({
+      title: '12-Month Scholarship Preparation Calendar',
+      description: 'Map out IELTS/TOEFL exams, transcripts, and referee deadlines month by month.',
+      to: '/blog/12-month-international-scholarship-preparation-calendar',
+      badge: 'Blog',
+    });
+  }
+
+  return [...extras, ...defaults].filter((item) => item.to !== currentPath);
+}
 
 export function ResourceDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>();
@@ -110,6 +171,18 @@ export function ResourceDetailPage() {
 
   const saved = isBookmarked(resource.id);
   const relatedResources = FREE_RESOURCES_DATA.filter((r) => r.id !== resource.id).slice(0, 3);
+  const mergedCrossLinks: InternalLinkRef[] = [];
+  const seenCrossTo = new Set<string>();
+  for (const item of [
+    ...(resource.relatedLinks ?? []),
+    ...getResourceCrossLinks(resource.category, resource.slug),
+  ]) {
+    if (!seenCrossTo.has(item.to) && item.to !== `/resources/${resource.slug}`) {
+      seenCrossTo.add(item.to);
+      mergedCrossLinks.push(item);
+    }
+    if (mergedCrossLinks.length >= 4) break;
+  }
 
   async function handleCopy(blockId: string, content: string) {
     try {
@@ -285,7 +358,7 @@ export function ResourceDetailPage() {
               );
             })}
 
-            <RelatedCrossLinks links={resource.relatedLinks} />
+            <RelatedCrossLinks links={mergedCrossLinks} />
           </article>
 
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">

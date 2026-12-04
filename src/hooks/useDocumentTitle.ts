@@ -14,11 +14,13 @@ const SEGMENT_LABELS: Record<string, string> = {
   'ai-tools': 'AI Tools Directory',
   compare: 'Compare AI Tools',
   resources: 'Free Resources',
+  toolkit: 'Student & Career Toolkit',
   blog: 'Blog',
   about: 'About AspireHub',
   contact: 'Contact Us',
   'privacy-policy': 'Privacy Policy',
   disclaimer: 'Disclaimer',
+  account: 'Account & Saved Items',
 };
 
 function formatSegmentLabel(segment: string): string {
@@ -108,7 +110,8 @@ export function useDocumentTitle(title: string, description?: string, options?: 
     document.title = title;
 
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
-    const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+    const rawPathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+    const pathname = rawPathname.replace(/\/+$/, '') || '/';
     const currentUrl = typeof window !== 'undefined' ? `${origin}${pathname}` : '/';
 
     upsertCanonical(currentUrl);

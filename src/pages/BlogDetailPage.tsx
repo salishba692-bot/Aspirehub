@@ -9,6 +9,7 @@ import { useAsyncData } from '../hooks/useAsyncData';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { fetchBlogPostBySlug } from '../services/api';
 import { formatReadableDate, slugify } from '../utils/formatters';
+import { BlogCategory, InternalLinkRef } from '../types';
 import { BlogCard } from '../components/BlogCard';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorBanner, LoadingSkeleton } from '../components/LoadingSkeleton';
@@ -17,6 +18,80 @@ import { Breadcrumb, BreadcrumbItem } from '../components/Breadcrumb';
 import { PageHeader } from '../components/PageHeader';
 import { RelatedCrossLinks } from '../components/RelatedCrossLinks';
 import { SafeImage } from '../components/SafeImage';
+
+function getBlogCrossLinks(category: BlogCategory, slug: string): InternalLinkRef[] {
+  const currentPath = `/blog/${slug}`;
+  const defaults: InternalLinkRef[] = [
+    {
+      title: 'Scholarships Directory',
+      description: 'Search international, regional, and fully funded scholarships with checklists.',
+      to: '/scholarships',
+      badge: 'Scholarship',
+    },
+    {
+      title: 'Career & Freelancing Playbooks',
+      description: 'Read beginner-to-intermediate playbooks on Fiverr, Upwork, and remote roles.',
+      to: '/freelancing',
+      badge: 'Freelancing',
+    },
+    {
+      title: 'Free Student & Career Resources',
+      description: 'Download-free on-site CV blueprints, interview guides, and study roadmaps.',
+      to: '/resources',
+      badge: 'Resource',
+    },
+    {
+      title: 'Student & Career Toolkit',
+      description: 'Use interactive calculators, eligibility checkers, and diagnostic quizzes.',
+      to: '/toolkit',
+      badge: 'Toolkit',
+    },
+  ];
+
+  const extras: InternalLinkRef[] = [];
+  if (category === 'Scholarships & Study Abroad') {
+    extras.push({
+      title: 'Scholarship Eligibility Checklist',
+      description: 'Verify your transcripts, SOP readiness, and referee lineup in 2 minutes.',
+      to: '/toolkit?tab=eligibility',
+      badge: 'Toolkit',
+    });
+    extras.push({
+      title: 'Academic CV Template for Scholarships',
+      description: 'Copy and customize an admissions-ready Academic CV layout.',
+      to: '/resources/academic-cv-template-for-scholarships-and-research',
+      badge: 'Resource',
+    });
+  } else if (category === 'Freelancing & Career' || category === 'Skill Building') {
+    extras.push({
+      title: 'How to Build a Portfolio Without Prior Clients',
+      description: 'Create 3 proof-of-work case studies that convert first freelance inquiries.',
+      to: '/freelancing/how-to-create-a-portfolio-with-no-clients',
+      badge: 'Freelancing',
+    });
+    extras.push({
+      title: 'One-Page ATS Resume Blueprint',
+      description: 'Format student projects and early work experience cleanly for hiring teams.',
+      to: '/resources/one-page-ats-resume-blueprint',
+      badge: 'Resource',
+    });
+  } else if (category === 'AI & Productivity') {
+    extras.push({
+      title: 'Compare AI Tools Side by Side',
+      description: 'Match free tiers and learning workflows across leading AI study and code tools.',
+      to: '/ai-tools/compare',
+      badge: 'AI Tool',
+    });
+    extras.push({
+      title: 'Practical Skill Assessment Quiz',
+      description: 'Check your AI, web, and remote workflow fundamentals.',
+      to: '/toolkit?tab=skill-quiz',
+      badge: 'Toolkit',
+    });
+  }
+
+  return [...extras, ...defaults].filter((item) => item.to !== currentPath);
+}
 
 export function BlogDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>();
@@ -104,6 +179,18 @@ export function BlogDetailPage() {
 
   const saved = isBookmarked(post.id);
   const related = BLOG_POSTS.filter((p) => p.id !== post.id).slice(0, 3);
+  const mergedCrossLinks: InternalLinkRef[] = [];
+  const seenCrossTo = new Set<string>();
+  for (const item of [
+    ...(post.relatedLinks ?? []),
+    ...getBlogCrossLinks(post.category, post.slug),
+  ]) {
+    if (!seenCrossTo.has(item.to) && item.to !== `/blog/${post.slug}`) {
+      seenCrossTo.add(item.to);
+      mergedCrossLinks.push(item);
+    }
+    if (mergedCrossLinks.length >= 4) break;
+  }
 
   function handleBookmarkToggle() {
     if (!post) return;
@@ -256,7 +343,7 @@ export function BlogDetailPage() {
               </div>
             </article>
 
-            <RelatedCrossLinks links={post.relatedLinks} />
+            <RelatedCrossLinks links={mergedCrossLinks} />
           </div>
 
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">

@@ -43,6 +43,8 @@ export function HomePage() {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: 'AspireHub',
+        url: 'https://careerguidance-five.vercel.app/',
+        inLanguage: ['en', 'es', 'fr', 'ur', 'ar'],
         description:
           'Explore international scholarships, remote jobs, freelancing playbooks, verified AI tools, and free learning guides on AspireHub.',
       },

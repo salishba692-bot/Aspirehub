@@ -146,16 +146,27 @@ export function AIToolDetailPage() {
 
   const saved = isBookmarked(tool.id);
   const Icon = getAIToolIcon(tool.iconKey);
-  const related = AI_TOOLS_DATA.filter(
+  const sameCategory = AI_TOOLS_DATA.filter(
     (item) => item.id !== tool.id && item.category === tool.category
-  ).slice(0, 3);
+  );
+  const fallbackTools = AI_TOOLS_DATA.filter(
+    (item) => item.id !== tool.id && item.category !== tool.category
+  );
+  const related = [...sameCategory, ...fallbackTools].slice(0, 3);
   const peerSlugs = related.slice(0, 2).map((r) => r.slug);
   const fallbackPeer = tool.slug === 'chatgpt' ? 'deepseek' : 'chatgpt';
   const compareTarget = `/ai-tools/compare?tools=${[
     tool.slug,
     ...(peerSlugs.length > 0 ? peerSlugs : [fallbackPeer]),
   ].join(',')}`;
-  const internalLinks = getToolInternalLinks(tool.category);
+  const internalLinks: InternalLinkRef[] = [];
+  const seenCrossTo = new Set<string>();
+  for (const item of [...(tool.relatedLinks ?? []), ...getToolInternalLinks(tool.category)]) {
+    if (!seenCrossTo.has(item.to) && item.to !== `/ai-tools/${tool.slug}`) {
+      seenCrossTo.add(item.to);
+      internalLinks.push(item);
+    }
+  }
 
   function handleBookmarkToggle() {
     if (!tool) return;

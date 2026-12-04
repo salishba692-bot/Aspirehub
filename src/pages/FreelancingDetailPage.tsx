@@ -9,6 +9,7 @@ import { useAsyncData } from '../hooks/useAsyncData';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { fetchFreelancingGuideBySlug } from '../services/api';
 import { formatReadableDate, slugify } from '../utils/formatters';
+import { FreelancingCategory, InternalLinkRef } from '../types';
 import { EmptyState } from '../components/EmptyState';
 import { GuideCard } from '../components/GuideCard';
 import { ErrorBanner, LoadingSkeleton } from '../components/LoadingSkeleton';
@@ -16,6 +17,62 @@ import { Breadcrumb, BreadcrumbItem } from '../components/Breadcrumb';
 import { PageHeader } from '../components/PageHeader';
 import { RelatedCrossLinks } from '../components/RelatedCrossLinks';
 import { SafeImage } from '../components/SafeImage';
+
+function getFreelancingCrossLinks(category: FreelancingCategory, slug: string): InternalLinkRef[] {
+  const currentPath = `/freelancing/${slug}`;
+  const defaults: InternalLinkRef[] = [
+    {
+      title: 'Career Interest Quiz & Skill Matcher',
+      description: 'Discover which high-demand digital career track matches your weekly schedule.',
+      to: '/toolkit?tab=career-quiz',
+      badge: 'Toolkit',
+    },
+    {
+      title: 'One-Page ATS Resume Blueprint',
+      description: 'Structure project outcomes and freelance deliverables so recruiters notice quickly.',
+      to: '/resources/one-page-ats-resume-blueprint',
+      badge: 'Resource',
+    },
+    {
+      title: '5 Portfolio Upgrades That Win Clients',
+      description: 'See how case studies, live demos, and clear problem framing build instant trust.',
+      to: '/blog/5-portfolio-upgrades-that-make-recruiters-and-clients-stay',
+      badge: 'Blog',
+    },
+    {
+      title: 'Compare AI Tools for Daily Freelancing',
+      description: 'Evaluate free-tier writing, coding, and presentation AI assistants side by side.',
+      to: '/ai-tools/compare',
+      badge: 'AI Tool',
+    },
+  ];
+
+  const extras: InternalLinkRef[] = [];
+  if (category === 'Remote Jobs & Internships' || category === 'How to Create a Portfolio') {
+    extras.push({
+      title: 'Interview Preparation Complete Handbook',
+      description: 'Prepare STAR behavioral answers and technical walkthroughs for remote interviews.',
+      to: '/resources/interview-preparation-complete-handbook',
+      badge: 'Resource',
+    });
+  } else if (category === 'Fiverr Complete Guide' || category === 'Upwork Complete Guide') {
+    extras.push({
+      title: 'Balancing University Classes & First Clients',
+      description: 'Time-blocking and scope boundaries so student freelancers protect their GPA.',
+      to: '/blog/balancing-university-classes-and-first-freelance-clients',
+      badge: 'Blog',
+    });
+  } else if (category === 'Freelancing Skills to Learn') {
+    extras.push({
+      title: 'Developer & Career Learning Roadmaps',
+      description: 'Pick a realistic 12-to-20-week track in Web, Data, Design, or Content.',
+      to: '/resources/developer-and-career-learning-roadmaps',
+      badge: 'Resource',
+    });
+  }
+
+  return [...extras, ...defaults].filter((item) => item.to !== currentPath);
+}
 
 export function FreelancingDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>();
@@ -99,6 +156,18 @@ export function FreelancingDetailPage() {
 
   const saved = isBookmarked(guide.id);
   const related = FREELANCING_GUIDES.filter((g) => g.id !== guide.id).slice(0, 3);
+  const mergedCrossLinks: InternalLinkRef[] = [];
+  const seenCrossTo = new Set<string>();
+  for (const item of [
+    ...(guide.relatedLinks ?? []),
+    ...getFreelancingCrossLinks(guide.category, guide.slug),
+  ]) {
+    if (!seenCrossTo.has(item.to) && item.to !== `/freelancing/${guide.slug}`) {
+      seenCrossTo.add(item.to);
+      mergedCrossLinks.push(item);
+    }
+    if (mergedCrossLinks.length >= 4) break;
+  }
 
   function handleBookmarkToggle() {
     if (!guide) return;
@@ -244,7 +313,7 @@ export function FreelancingDetailPage() {
               </div>
             </article>
 
-            <RelatedCrossLinks links={guide.relatedLinks} />
+            <RelatedCrossLinks links={mergedCrossLinks} />
           </div>
 
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">

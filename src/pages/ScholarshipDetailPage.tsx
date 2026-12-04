@@ -144,9 +144,13 @@ export function ScholarshipDetailPage() {
   const isExpired = scholarship.status === 'Expired';
   const saved = isBookmarked(scholarship.id);
   const trackedEntry = getBookmark(scholarship.id);
-  const related = SCHOLARSHIPS_DATA.filter(
+  const sameDegree = SCHOLARSHIPS_DATA.filter(
     (s) => s.id !== scholarship.id && s.degreeLevel === scholarship.degreeLevel
-  ).slice(0, 3);
+  );
+  const fallbackScholarships = SCHOLARSHIPS_DATA.filter(
+    (s) => s.id !== scholarship.id && s.degreeLevel !== scholarship.degreeLevel
+  );
+  const related = [...sameDegree, ...fallbackScholarships].slice(0, 3);
 
   const mergedCrossLinks: InternalLinkRef[] = [];
   const seenTo = new Set<string>();
