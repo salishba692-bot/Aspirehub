@@ -19,7 +19,7 @@ import { isValidEmail } from '../utils/formatters';
  * (e.g., swapping local datasets for fetch(`${API_BASE}/scholarships.php`)).
  */
 
-const SIMULATED_DELAY_MS = 100;
+const SIMULATED_DELAY_MS = 0;
 
 function withResponseMeta<T>(data: T, total?: number): ApiResult<T> {
   return {
@@ -33,6 +33,9 @@ function withResponseMeta<T>(data: T, total?: number): ApiResult<T> {
 }
 
 function wait(ms: number): Promise<void> {
+  if (ms <= 0) {
+    return Promise.resolve();
+  }
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
