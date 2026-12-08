@@ -1,12 +1,14 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },
     {
-      "source": "/((?!api/|src/|assets/|sitemap\\.xml|sitemap-corrected\\.xml|robots\\.txt|favicon\\.ico|favicon\\.svg|favicon-48x48\\.png|apple-touch-icon\\.png|logo-192\\.png|logo-512\\.png|og-image\\.jpg|site\\.webmanifest).*)",
-      "destination": "/index.html"
+      "source": "/((?!api/|src/|assets/|sitemap\\.xml|sitemap-corrected\\.xml|robots\\.txt|llms\\.txt|favicon\\.ico|favicon\\.svg|favicon-48x48\\.png|apple-touch-icon\\.png|logo-192\\.png|logo-512\\.png|og-image\\.jpg|site\\.webmanifest).*)",
+      "destination": "/index"
     }
   ],
   "headers": [
@@ -43,6 +45,15 @@
         {
           "key": "Content-Type",
           "value": "application/xml; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
         }
       ]
     }

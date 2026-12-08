@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig } from 'vite';
+import { prerenderStaticRoutes } from './server/prerenderHtml';
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -14,9 +15,9 @@ export default defineConfig(() => {
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // in production builds, and pre-renders static HTML for every route.
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'copy-unbundled-src-assets-and-prerender',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
@@ -28,6 +29,8 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
           }
+          const count = prerenderStaticRoutes(distDir);
+          console.log(`[prerender] Generated static HTML for ${count} routes.`);
         },
       },
     ],

@@ -366,9 +366,18 @@ async function startServer() {
     res.status(404).end();
   });
 
+  app.get('/llms.txt', (_req, res) => {
+    const llmsPath = path.join(publicDir, 'llms.txt');
+    if (fs.existsSync(llmsPath)) {
+      res.type('text/plain').sendFile(llmsPath);
+      return;
+    }
+    res.status(404).end();
+  });
+
   if (IS_PROD) {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    app.use(express.static(distDir, { extensions: ['html'] }));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
     });

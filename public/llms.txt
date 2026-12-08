@@ -1,0 +1,104 @@
+# AspireHub
+
+> Global career, international scholarship, freelancing, AI tools, and free learning platform for students, graduates, job seekers, and beginners.
+
+Base URL: https://careerguidance-five.vercel.app
+Sitemap: https://careerguidance-five.vercel.app/sitemap.xml
+
+## Core Hubs & Tools
+
+- [Home](https://careerguidance-five.vercel.app/): Overview of verified scholarships, remote career playbooks, AI tools directory, free CV resources, and interactive toolkit.
+- [Global Scholarships Directory](https://careerguidance-five.vercel.app/scholarships): Filterable directory of international and national scholarships across the UK, USA, Europe, Japan, Australia, Switzerland, Sweden, India, and Pakistan.
+- [Career & Freelancing Playbooks](https://careerguidance-five.vercel.app/freelancing): Practical guides for starting freelancing, winning proposals, remote jobs, internships, pricing, and building a portfolio.
+- [AI Tools Directory](https://careerguidance-five.vercel.app/ai-tools): 20 verified AI tools with honest free-tier limits, features, use cases, and limitations.
+- [Compare AI Tools Side by Side](https://careerguidance-five.vercel.app/ai-tools/compare): Side-by-side comparison matrix for AI models, coding assistants, and creative tools.
+- [Free Learning Resources & Templates](https://careerguidance-five.vercel.app/resources): On-site ATS resume blueprints, academic CV templates, interview handbooks, and study roadmaps.
+- [Student & Career Toolkit](https://careerguidance-five.vercel.app/toolkit): Interactive Scholarship Eligibility Checklist, Career Interest Quiz, ATS CV Bullet Generator, and Skill Assessment Quiz.
+- [AspireHub Journal & Blog](https://careerguidance-five.vercel.app/blog): Editorial guides on Statements of Purpose, scholarship timelines, balancing university with freelancing, and digital skills.
+- [About AspireHub](https://careerguidance-five.vercel.app/about): Mission, verification standards, and platform details.
+- [Contact Us](https://careerguidance-five.vercel.app/contact): Editorial desk contact and link correction submissions.
+- [Privacy Policy](https://careerguidance-five.vercel.app/privacy-policy): Browser localStorage, account privacy, and AI advisor practices.
+- [Disclaimer](https://careerguidance-five.vercel.app/disclaimer): Editorial verification and external host portal disclaimers.
+
+## Scholarships (18 Pages)
+
+- https://careerguidance-five.vercel.app/scholarships/chevening-uk-government-scholarships
+- https://careerguidance-five.vercel.app/scholarships/fulbright-graduate-program-pakistan
+- https://careerguidance-five.vercel.app/scholarships/iccr-india-government-scholarships
+- https://careerguidance-five.vercel.app/scholarships/study-in-india-national-scholarships
+- https://careerguidance-five.vercel.app/scholarships/ucl-global-scholarships-london
+- https://careerguidance-five.vercel.app/scholarships/nyu-international-scholarships-new-york
+- https://careerguidance-five.vercel.app/scholarships/erasmus-mundus-joint-masters
+- https://careerguidance-five.vercel.app/scholarships/hec-pakistan-scholarship-portal
+- https://careerguidance-five.vercel.app/scholarships/daad-development-postgraduate-courses
+- https://careerguidance-five.vercel.app/scholarships/commonwealth-masters-scholarships-uk
+- https://careerguidance-five.vercel.app/scholarships/mext-japanese-government-scholarships
+- https://careerguidance-five.vercel.app/scholarships/australia-awards-scholarships
+- https://careerguidance-five.vercel.app/scholarships/swiss-government-excellence-scholarships
+- https://careerguidance-five.vercel.app/scholarships/swedish-institute-scholarships-global-professionals
+- https://careerguidance-five.vercel.app/scholarships/sample-stem-undergraduate-excellence-award
+- https://careerguidance-five.vercel.app/scholarships/sample-pakistan-need-cum-merit-undergraduate
+- https://careerguidance-five.vercel.app/scholarships/sample-asia-digital-innovation-fellowship-2025-expired
+- https://careerguidance-five.vercel.app/scholarships/sample-nordic-sustainability-tuition-waiver-expired
+
+## Freelancing & Career Playbooks (11 Pages)
+
+- https://careerguidance-five.vercel.app/freelancing/introduction-to-freelancing-for-beginners
+- https://careerguidance-five.vercel.app/freelancing/fiverr-complete-guide-for-beginners
+- https://careerguidance-five.vercel.app/freelancing/upwork-complete-guide-winning-proposals
+- https://careerguidance-five.vercel.app/freelancing/how-to-create-a-portfolio-with-no-clients
+- https://careerguidance-five.vercel.app/freelancing/how-to-find-your-first-client
+- https://careerguidance-five.vercel.app/freelancing/freelancing-skills-to-learn-in-demand
+- https://careerguidance-five.vercel.app/freelancing/client-communication-that-builds-repeat-work
+- https://careerguidance-five.vercel.app/freelancing/pricing-and-payment-methods-for-freelancers
+- https://careerguidance-five.vercel.app/freelancing/common-freelancing-mistakes-beginners-make
+- https://careerguidance-five.vercel.app/freelancing/remote-jobs-and-global-internships-guide
+- https://careerguidance-five.vercel.app/freelancing/freelancing-to-remote-career-roadmap
+
+## AI Tools Directory (20 Pages)
+
+- https://careerguidance-five.vercel.app/ai-tools/chatgpt
+- https://careerguidance-five.vercel.app/ai-tools/deepseek
+- https://careerguidance-five.vercel.app/ai-tools/grok
+- https://careerguidance-five.vercel.app/ai-tools/lovable
+- https://careerguidance-five.vercel.app/ai-tools/replit
+- https://careerguidance-five.vercel.app/ai-tools/readdy-ai
+- https://careerguidance-five.vercel.app/ai-tools/bolt-new
+- https://careerguidance-five.vercel.app/ai-tools/read-ai
+- https://careerguidance-five.vercel.app/ai-tools/claude
+- https://careerguidance-five.vercel.app/ai-tools/google-gemini
+- https://careerguidance-five.vercel.app/ai-tools/notebooklm
+- https://careerguidance-five.vercel.app/ai-tools/perplexity-ai
+- https://careerguidance-five.vercel.app/ai-tools/github-copilot
+- https://careerguidance-five.vercel.app/ai-tools/cursor-editor
+- https://careerguidance-five.vercel.app/ai-tools/canva-magic-studio
+- https://careerguidance-five.vercel.app/ai-tools/gamma-app
+- https://careerguidance-five.vercel.app/ai-tools/runway-ml
+- https://careerguidance-five.vercel.app/ai-tools/notion-ai
+- https://careerguidance-five.vercel.app/ai-tools/huggingchat
+- https://careerguidance-five.vercel.app/ai-tools/midjourney
+
+## Free Learning Resources (13 Pages)
+
+- https://careerguidance-five.vercel.app/resources/cs50-computer-science-complete-study-guide
+- https://careerguidance-five.vercel.app/resources/full-stack-web-development-curriculum-guide
+- https://careerguidance-five.vercel.app/resources/academic-cv-template-for-scholarships-and-research
+- https://careerguidance-five.vercel.app/resources/one-page-ats-resume-blueprint
+- https://careerguidance-five.vercel.app/resources/bullet-point-resume-writing-guide
+- https://careerguidance-five.vercel.app/resources/scholarship-and-job-cover-letter-guide
+- https://careerguidance-five.vercel.app/resources/interview-preparation-complete-handbook
+- https://careerguidance-five.vercel.app/resources/university-open-courseware-self-study-guide
+- https://careerguidance-five.vercel.app/resources/quantitative-foundations-and-test-prep-guide
+- https://careerguidance-five.vercel.app/resources/developer-and-career-learning-roadmaps
+- https://careerguidance-five.vercel.app/resources/digital-skills-and-career-readiness-guide
+- https://careerguidance-five.vercel.app/resources/free-certifications-and-coursera-financial-aid-guide
+- https://careerguidance-five.vercel.app/resources/international-student-readiness-and-english-tests-guide
+
+## Blog & Editorial Articles (6 Pages)
+
+- https://careerguidance-five.vercel.app/blog/how-to-write-a-standout-statement-of-purpose
+- https://careerguidance-five.vercel.app/blog/balancing-university-classes-and-first-freelance-clients
+- https://careerguidance-five.vercel.app/blog/using-ai-tools-to-learn-faster-without-hollowing-out-your-skills
+- https://careerguidance-five.vercel.app/blog/5-portfolio-upgrades-that-make-recruiters-and-clients-stay
+- https://careerguidance-five.vercel.app/blog/12-month-international-scholarship-preparation-calendar
+- https://careerguidance-five.vercel.app/blog/choosing-your-first-high-value-digital-skill
