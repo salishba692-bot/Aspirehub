@@ -89,7 +89,7 @@ export function GuideCard({ guide }: { guide: FreelancingGuide }) {
           {t.common.readMore}
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Link>
-        <span className="text-[11px] text-slate-400 tabular-nums">{guide.updatedAt}</span>
+        <span className="text-[11px] text-slate-600 dark:text-slate-300 tabular-nums">{guide.updatedAt}</span>
       </div>
     </article>
   );

@@ -375,6 +375,24 @@ async function startServer() {
     res.status(404).end();
   });
 
+  app.get('/llms-full.txt', (_req, res) => {
+    const llmsFullPath = path.join(publicDir, 'llms-full.txt');
+    if (fs.existsSync(llmsFullPath)) {
+      res.type('text/plain').sendFile(llmsFullPath);
+      return;
+    }
+    res.status(404).end();
+  });
+
+  app.get('/.well-known/ard.json', (_req, res) => {
+    const ardPath = path.join(publicDir, '.well-known', 'ard.json');
+    if (fs.existsSync(ardPath)) {
+      res.type('application/json').sendFile(ardPath);
+      return;
+    }
+    res.status(404).end();
+  });
+
   if (IS_PROD) {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir, { extensions: ['html'] }));

@@ -7,7 +7,7 @@
       "destination": "/api/$1"
     },
     {
-      "source": "/((?!api/|src/|assets/|sitemap\\.xml|sitemap-corrected\\.xml|robots\\.txt|llms\\.txt|favicon\\.ico|favicon\\.svg|favicon-48x48\\.png|apple-touch-icon\\.png|logo-192\\.png|logo-512\\.png|og-image\\.jpg|site\\.webmanifest).*)",
+      "source": "/((?!api/|src/|assets/|\\.well-known/|sitemap\\.xml|sitemap-corrected\\.xml|robots\\.txt|llms\\.txt|llms-full\\.txt|favicon\\.ico|favicon\\.svg|favicon-48x48\\.png|apple-touch-icon\\.png|logo-192\\.png|logo-512\\.png|og-image\\.jpg|site\\.webmanifest).*)",
       "destination": "/index"
     }
   ],
@@ -31,6 +31,19 @@
       ]
     },
     {
+      "source": "/.well-known/ard.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
       "source": "/sitemap.xml",
       "headers": [
         {
@@ -50,6 +63,15 @@
     },
     {
       "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
       "headers": [
         {
           "key": "Content-Type",

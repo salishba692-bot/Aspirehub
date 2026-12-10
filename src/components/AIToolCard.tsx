@@ -123,7 +123,7 @@ export function AIToolCard({
           <span aria-hidden="true">·</span>
           <span>{tool.isVerified ? t.common.verifiedTool : t.common.sampleListing}</span>
           <span aria-hidden="true">·</span>
-          <span className="text-slate-400 tabular-nums">
+          <span className="text-slate-600 dark:text-slate-300 tabular-nums">
             {t.common.updated} {formatReadableDate(tool.lastUpdated)}
           </span>
         </div>

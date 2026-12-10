@@ -1,0 +1,131 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "AspireHub",
+    "identifier": "https://careerguidance-five.vercel.app",
+    "documentationUrl": "https://careerguidance-five.vercel.app/llms.txt",
+    "logoUrl": "https://careerguidance-five.vercel.app/logo-512.png",
+    "contactEmail": "salishba692@gmail.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:careerguidance-five.vercel.app:knowledge:llms-index",
+      "displayName": "AspireHub LLM Index (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://careerguidance-five.vercel.app/llms.txt",
+      "description": "Concise structured guide and URL map of AspireHub scholarships, freelancing playbooks, AI tools, free CV templates, and career articles.",
+      "representativeQueries": [
+        "Where can students find verified international scholarship guides?",
+        "What resources does AspireHub offer for freelancing and AI tools?"
+      ],
+      "capabilities": ["scholarship-discovery", "career-guidance", "ai-tool-comparison"],
+      "tags": ["llms-txt", "scholarships", "freelancing", "ai-tools", "career"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-10T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:careerguidance-five.vercel.app:knowledge:llms-full",
+      "displayName": "AspireHub Complete Knowledge Base (llms-full.txt)",
+      "type": "text/markdown",
+      "url": "https://careerguidance-five.vercel.app/llms-full.txt",
+      "description": "Full structured facts for all 18 scholarships, 11 freelancing guides, 20 AI tools, 13 free resources, and 6 blog articles.",
+      "representativeQueries": [
+        "Compare Chevening, Fulbright, Erasmus Mundus, DAAD, and MEXT eligibility",
+        "Which AI tools on AspireHub have free student tiers?"
+      ],
+      "capabilities": ["structured-facts", "faq-retrieval", "citation-ready"],
+      "tags": ["llms-full", "knowledge-base", "scholarships", "ai-tools"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-10T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:careerguidance-five.vercel.app:directory:scholarships",
+      "displayName": "Global & Regional Scholarships Directory",
+      "type": "text/html",
+      "url": "https://careerguidance-five.vercel.app/scholarships",
+      "description": "Curated directory of 18 international and national scholarships across the UK, USA, Europe, Japan, Australia, India, and Pakistan.",
+      "representativeQueries": [
+        "Find fully funded international Master's scholarships",
+        "Chevening and Fulbright eligibility criteria and required documents"
+      ],
+      "capabilities": ["scholarship-search", "eligibility-details", "official-portal-links"],
+      "tags": ["scholarships", "fully-funded", "masters", "phd", "undergraduate"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-10T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:careerguidance-five.vercel.app:directory:freelancing",
+      "displayName": "Career & Freelancing Playbooks",
+      "type": "text/html",
+      "url": "https://careerguidance-five.vercel.app/freelancing",
+      "description": "11 step-by-step guides for beginners on Fiverr, Upwork proposals, building a portfolio without clients, pricing, and remote jobs.",
+      "representativeQueries": [
+        "How to build a freelance portfolio with no prior clients",
+        "How to write winning Upwork proposals for beginners"
+      ],
+      "capabilities": ["freelance-guides", "remote-career-roadmaps"],
+      "tags": ["freelancing", "upwork", "fiverr", "remote-jobs", "portfolio"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-10T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:careerguidance-five.vercel.app:directory:ai-tools",
+      "displayName": "Verified AI Tools Directory & Comparison Matrix",
+      "type": "text/html",
+      "url": "https://careerguidance-five.vercel.app/ai-tools/compare",
+      "description": "Compare 20 verified AI tools for students, coding, writing, research, images, and presentations with free-tier details.",
+      "representativeQueries": [
+        "Compare ChatGPT, Claude, DeepSeek, Gemini, and NotebookLM for students",
+        "Best free AI tools for coding and research"
+      ],
+      "capabilities": ["ai-tool-comparison", "free-tier-lookup"],
+      "tags": ["ai-tools", "students", "coding", "comparison"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-10T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:careerguidance-five.vercel.app:directory:resources",
+      "displayName": "Free Learning Resources & ATS CV Blueprints",
+      "type": "text/html",
+      "url": "https://careerguidance-five.vercel.app/resources",
+      "description": "Free Academic CV templates, 1-page ATS resume blueprints, interview preparation handbooks, and open courseware guides.",
+      "representativeQueries": [
+        "Academic CV template for international scholarships",
+        "One-page ATS resume format for remote tech internships"
+      ],
+      "capabilities": ["cv-templates", "open-courses", "interview-prep"],
+      "tags": ["cv", "resume", "cs50", "resources"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-10T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:careerguidance-five.vercel.app:webapp:student-toolkit",
+      "displayName": "Interactive Student & Career Toolkit",
+      "type": "text/html",
+      "url": "https://careerguidance-five.vercel.app/toolkit",
+      "description": "Browser-based Scholarship Eligibility Checklist, Career Interest Quiz, ATS CV Bullet Generator, and Practical Skill Assessment Quiz.",
+      "representativeQueries": [
+        "Check international scholarship readiness checklist",
+        "Generate ATS resume bullet points for student projects"
+      ],
+      "capabilities": ["eligibility-checklist", "career-quiz", "cv-bullet-generator"],
+      "tags": ["toolkit", "quiz", "checklist", "ats-cv"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-10T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:careerguidance-five.vercel.app:sitemap:xml",
+      "displayName": "AspireHub XML Sitemap",
+      "type": "application/xml",
+      "url": "https://careerguidance-five.vercel.app/sitemap.xml",
+      "description": "Complete XML sitemap covering all 80 canonical URLs on AspireHub.",
+      "representativeQueries": [
+        "List all canonical URLs on AspireHub"
+      ],
+      "capabilities": ["url-discovery"],
+      "tags": ["sitemap", "seo"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-10T00:00:00Z"
+    }
+  ]
+}

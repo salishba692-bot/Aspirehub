@@ -3,9 +3,28 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Compass, Eye, ShieldCheck, Target } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useLanguage } from '../context/LanguageContext';
+import { buildFaqJsonLd, FaqSection, type FaqItem } from '../components/FaqSection';
 import { NewsletterSection } from '../components/NewsletterSection';
 import { PageHeader } from '../components/PageHeader';
 import { SafeImage } from '../components/SafeImage';
+
+const ABOUT_FAQS: FaqItem[] = [
+  {
+    question: 'How does AspireHub verify scholarships and AI tool listings?',
+    answer:
+      'Every scholarship page links directly to the official government, university, or foundation portal, states the exact degree level and coverage scope, displays a last-updated date, and flags closed awards as expired rather than leaving misleading deadlines live.',
+  },
+  {
+    question: 'Is AspireHub free to use for students and job seekers?',
+    answer:
+      'Yes. All 80 directory pages, Statement of Purpose guides, ATS resume blueprints, academic CV templates, scholarship readiness checklists, and skill quizzes are free to access without paywalls.',
+  },
+  {
+    question: 'How does AspireHub keep AI tool reviews unbiased?',
+    answer:
+      'Each AI tool page clearly states free-tier limits, supported platforms, practical student use cases, and honest limitations, alongside a side-by-side matrix at /ai-tools/compare.',
+  },
+];
 
 const ABOUT_IMAGE = '/src/assets/images/about_mentorship_study_1795001583679.jpg';
 
@@ -35,7 +54,19 @@ export function AboutPage() {
 
   useDocumentTitle(
     `${t.pages.aboutTitle} — AspireHub`,
-    t.pages.aboutSubtitle
+    t.pages.aboutSubtitle,
+    {
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          name: 'About AspireHub',
+          url: 'https://careerguidance-five.vercel.app/about',
+          description: t.pages.aboutSubtitle,
+        },
+        buildFaqJsonLd(ABOUT_FAQS),
+      ],
+    }
   );
 
   return (
@@ -171,6 +202,12 @@ export function AboutPage() {
             </Link>
           </div>
         </section>
+
+        <FaqSection
+          kicker="Editorial & Verification FAQ"
+          title="Transparency & Editorial Standards"
+          items={ABOUT_FAQS}
+        />
 
         <NewsletterSection />
       </div>

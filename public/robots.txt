@@ -38,4 +38,12 @@ User-agent: Bingbot
 Allow: /
 Disallow: /api/
 
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+
 Sitemap: https://careerguidance-five.vercel.app/sitemap.xml

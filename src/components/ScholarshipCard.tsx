@@ -113,7 +113,7 @@ export function ScholarshipCard({ scholarship }: ScholarshipCardProps) {
           )}
         </div>
 
-        <p className="text-[11px] text-slate-400 tabular-nums">
+        <p className="text-[11px] text-slate-600 dark:text-slate-300 tabular-nums">
           {t.common.updated} {formatReadableDate(scholarship.lastUpdated)}
         </p>
 

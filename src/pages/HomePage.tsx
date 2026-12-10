@@ -23,6 +23,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { AIToolCard } from '../components/AIToolCard';
 import { BlogCard } from '../components/BlogCard';
+import { buildFaqJsonLd, FaqSection, type FaqItem } from '../components/FaqSection';
 import { GuideCard } from '../components/GuideCard';
 import { NewsletterSection } from '../components/NewsletterSection';
 import { ResourceCard } from '../components/ResourceCard';
@@ -30,6 +31,34 @@ import { SafeImage } from '../components/SafeImage';
 import { ScholarshipCard } from '../components/ScholarshipCard';
 
 const HERO_IMAGE = '/src/assets/images/hero_education_campus_1795001582302.jpg';
+
+const HOME_FAQS: FaqItem[] = [
+  {
+    question: 'What is AspireHub and who is it built for?',
+    answer:
+      'AspireHub is an independent career, scholarship, and digital skills platform built for university students, recent graduates, job seekers, and aspiring freelancers worldwide. It brings together 18 scholarship guides, 11 freelancing playbooks, 20 verified AI tool profiles, 13 free CV/study templates, and 4 interactive career tools.',
+  },
+  {
+    question: 'Which fully funded international scholarships does AspireHub cover?',
+    answer:
+      'AspireHub covers major fully funded and merit international programs including Chevening (UK), Fulbright, Erasmus Mundus Joint Masters (EU), DAAD (Germany), Commonwealth Master’s, MEXT (Japan), Australia Awards, Swiss Government Excellence, Swedish Institute, ICCR, and HEC Pakistan portals—with eligibility checklists and official host links.',
+  },
+  {
+    question: 'How can beginners start freelancing with no prior clients?',
+    answer:
+      'AspireHub’s freelancing playbooks walk beginners step by step through choosing a digital skill, building 3 self-initiated portfolio case studies without prior clients, writing tailored Upwork proposals, structuring Fiverr gigs, setting milestone pricing, and transitioning into full-time remote roles.',
+  },
+  {
+    question: 'How does AspireHub help students choose and compare AI tools?',
+    answer:
+      'Every AI tool listing—from ChatGPT, Claude, Google Gemini, DeepSeek, and NotebookLM to Perplexity, GitHub Copilot, Cursor, Canva, and Gamma—documents honest free-tier limits, supported platforms, learning curves, and side-by-side comparisons on /ai-tools/compare.',
+  },
+  {
+    question: 'Are AspireHub scholarship deadlines and templates verified?',
+    answer:
+      'Yes. Each listing displays the host organization, last-updated date, direct official portal URL, and clear expired-cycle notices for closed awards. Interactive tools, CV templates, and scholarship checklists are free to use without mandatory sign-up.',
+  },
+];
 
 export function HomePage() {
   const { t } = useLanguage();
@@ -39,15 +68,39 @@ export function HomePage() {
     'Explore international scholarships, remote jobs, freelancing playbooks, verified AI tools, and free learning guides on AspireHub.',
     {
       type: 'website',
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'AspireHub',
-        url: 'https://careerguidance-five.vercel.app/',
-        inLanguage: ['en', 'es', 'fr', 'ur', 'ar'],
-        description:
-          'Explore international scholarships, remote jobs, freelancing playbooks, verified AI tools, and free learning guides on AspireHub.',
-      },
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'EducationalOrganization',
+          name: 'AspireHub',
+          url: 'https://careerguidance-five.vercel.app/',
+          logo: 'https://careerguidance-five.vercel.app/logo-512.png',
+          email: 'salishba692@gmail.com',
+          knowsAbout: [
+            'International Scholarships',
+            'Freelancing and Remote Careers',
+            'AI Tools Comparison',
+            'Academic CV and ATS Resume Writing',
+          ],
+          description:
+            'Educational and career guidance platform for international scholarships, freelancing playbooks, AI tools comparisons, and free student resources.',
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'AspireHub',
+          url: 'https://careerguidance-five.vercel.app/',
+          inLanguage: ['en', 'es', 'fr', 'ur', 'ar'],
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: 'https://careerguidance-five.vercel.app/scholarships?q={search_term_string}',
+            'query-input': 'required name=search_term_string',
+          },
+          description:
+            'Explore international scholarships, remote jobs, freelancing playbooks, verified AI tools, and free learning guides on AspireHub.',
+        },
+        buildFaqJsonLd(HOME_FAQS),
+      ],
     }
   );
 
@@ -252,7 +305,7 @@ export function HomePage() {
                     <div className="w-11 h-11 rounded-xl bg-[#F7F8FC] dark:bg-[#1B284F] border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-[#6956D8] dark:text-[#4DA8FF] group-hover:bg-[#6956D8] group-hover:text-white transition-colors">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <span className="font-mono text-xs font-medium text-slate-400 tabular-nums">
+                    <span className="font-mono text-xs font-medium text-slate-600 dark:text-slate-300 tabular-nums">
                       {category.index}
                     </span>
                   </div>
@@ -523,6 +576,16 @@ export function HomePage() {
             <BlogCard key={post.id} post={post} />
           ))}
         </div>
+      </section>
+
+      {/* AEO Direct-Answer FAQ Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <FaqSection
+          kicker="Common Questions"
+          title="Frequently Asked Questions About AspireHub"
+          subtitle="Clear, direct answers about international scholarship directories, beginner freelancing playbooks, AI tool comparisons, and free student resources."
+          items={HOME_FAQS}
+        />
       </section>
 
       {/* Newsletter Section */}
