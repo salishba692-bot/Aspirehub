@@ -30,6 +30,31 @@ function url_for(string $path = ''): string
     return ($base === '' ? '' : $base) . '/' . $clean;
 }
 
+function absolute_site_origin(): string
+{
+    $forwardedProto = $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '';
+    $isHttps =
+        (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
+        (strtolower($forwardedProto) === 'https') ||
+        ((int)($_SERVER['SERVER_PORT'] ?? 80) === 443);
+    $scheme = $isHttps ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    $host = preg_replace('/[^a-zA-Z0-9.\-:]/', '', $host) ?: 'localhost';
+    return $scheme . '://' . $host;
+}
+
+function full_url_for(string $path = ''): string
+{
+    return absolute_site_origin() . url_for($path);
+}
+
+function current_canonical_url(): string
+{
+    $requestUri = $_SERVER['REQUEST_URI'] ?? '/';
+    $cleanUri = strtok($requestUri, '#') ?: '/';
+    return absolute_site_origin() . $cleanUri;
+}
+
 function safe_url(?string $url): string
 {
     if (!$url) {

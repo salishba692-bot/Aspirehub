@@ -2,6 +2,9 @@
 require_once __DIR__ . '/helpers.php';
 $pageTitle = $pageTitle ?? 'AspireHub – Global Scholarships, Freelancing, Remote Careers & AI Tools';
 $pageDescription = $pageDescription ?? 'Explore international scholarships, remote jobs, freelancing playbooks, verified AI tools, and free learning guides on AspireHub.';
+$pageOgType = $pageOgType ?? 'website';
+$pageOgUrl = $pageOgUrl ?? current_canonical_url();
+$pageOgImage = $pageOgImage ?? full_url_for('assets/images/og-image.jpg');
 $currentPage = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
 
 $navItems = [
@@ -23,6 +26,22 @@ $navItems = [
   <title><?= e($pageTitle) ?></title>
   <meta name="description" content="<?= e($pageDescription) ?>" />
   <meta name="theme-color" content="#101B3D" />
+  <link rel="canonical" href="<?= e($pageOgUrl) ?>" />
+  <meta property="og:type" content="<?= e($pageOgType) ?>" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="AspireHub" />
+  <meta property="og:url" content="<?= e($pageOgUrl) ?>" />
+  <meta property="og:title" content="<?= e($pageTitle) ?>" />
+  <meta property="og:description" content="<?= e($pageDescription) ?>" />
+  <meta property="og:image" content="<?= e($pageOgImage) ?>" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="<?= e($pageTitle) ?>" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="<?= e($pageTitle) ?>" />
+  <meta name="twitter:description" content="<?= e($pageDescription) ?>" />
+  <meta name="twitter:image" content="<?= e($pageOgImage) ?>" />
   <link rel="icon" type="image/svg+xml" href="<?= e(url_for('assets/images/favicon.svg')) ?>" />
   <link rel="icon" type="image/png" sizes="48x48" href="<?= e(url_for('assets/images/favicon-48x48.png')) ?>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
