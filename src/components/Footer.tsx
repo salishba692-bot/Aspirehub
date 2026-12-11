@@ -187,6 +187,16 @@ export function Footer() {
                   {t.footer.blogLink}
                 </Link>
               </li>
+              <li>
+                <a
+                  href="https://health-care-and-fitness.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  CareHub
+                </a>
+              </li>
             </ul>
           </div>
         </div>

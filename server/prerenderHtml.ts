@@ -100,7 +100,8 @@ function navShell(innerHtml: string): string {
       <a href="/about">About</a> ·
       <a href="/contact">Contact</a> ·
       <a href="/privacy-policy">Privacy Policy</a> ·
-      <a href="/disclaimer">Disclaimer</a>
+      <a href="/disclaimer">Disclaimer</a> ·
+      <a href="https://health-care-and-fitness.vercel.app/" rel="noopener noreferrer">CareHub</a>
     </p>
   </footer>
 </div>`;

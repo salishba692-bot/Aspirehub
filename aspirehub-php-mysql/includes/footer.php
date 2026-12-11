@@ -54,6 +54,7 @@
           <li><a href="<?= e(url_for('privacy-policy.php')) ?>">Privacy Policy</a></li>
           <li><a href="<?= e(url_for('disclaimer.php')) ?>">Editorial Disclaimer</a></li>
           <li><a href="<?= e(url_for('blog.php')) ?>">AspireHub Blog</a></li>
+          <li><a href="https://health-care-and-fitness.vercel.app/" target="_blank" rel="noopener noreferrer">CareHub</a></li>
         </ul>
       </div>
     </div>
