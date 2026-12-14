@@ -18,7 +18,7 @@ interface VercelResponseLike {
   json: (payload: unknown) => void;
 }
 
-const ACTIVE_CHAT_MODEL = 'gemini-3.1-flash-lite';
+const ACTIVE_CHAT_MODEL = 'gemini-4-hydrogen';
 
 const LANGUAGE_NAMES: Record<string, string> = {
   en: 'English',
@@ -113,7 +113,14 @@ export default async function handler(req: VercelRequestLike, res: VercelRespons
   const historyMessages = validMessages.slice(0, -1).slice(-16);
 
   try {
-    const ai = new GoogleGenAI({ apiKey });
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
+      },
+    });
     const chat = ai.chats.create({
       model: ACTIVE_CHAT_MODEL,
       config: { systemInstruction },
@@ -136,6 +143,27 @@ export default async function handler(req: VercelRequestLike, res: VercelRespons
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Unexpected Gemini API error';
     console.error('Vercel /api/chat error:', msg);
+
+    if (
+      msg.includes('403') ||
+      msg.includes('PERMISSION_DENIED') ||
+      msg.includes('API_KEY_INVALID')
+    ) {
+      res.status(403).json({
+        error:
+          'Your Gemini API key could not be authenticated. Please check GEMINI_API_KEY in Vercel Environment Variables or Settings > Secrets.',
+      });
+      return;
+    }
+
+    if (msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED')) {
+      res.status(429).json({
+        error:
+          'Rate limit reached for the current API key quota. Please wait a few seconds and try again.',
+      });
+      return;
+    }
+
     res.status(500).json({
       error: 'Unable to reach the AI Advisor right now. Please try again shortly.',
     });

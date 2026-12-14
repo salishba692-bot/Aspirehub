@@ -29,7 +29,7 @@ interface ChatMessageInput {
   text: string;
 }
 
-const ACTIVE_CHAT_MODEL = 'gemini-3.1-flash-lite';
+const ACTIVE_CHAT_MODEL = 'gemini-4-hydrogen';
 
 const LANGUAGE_NAMES: Record<string, string> = {
   en: 'English',
